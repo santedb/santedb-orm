@@ -719,7 +719,7 @@ namespace SanteDB.OrmLite
                                 TableReferenceAttribute fkAttribute = linkColumn.ForeignKey;
                                 if (fkAttribute == null && !String.IsNullOrEmpty(propertyPredicate.CastAs))
                                 {
-                                    var mappedCast = this.m_mapper.MapModelType(this.m_modelSerializationBinder.BindToType("SanteDB.Core.Model", propertyPredicate.CastAs));
+                                    var mappedCast = this.m_mapper.MapModelType(this.m_modelSerializationBinder.BindToType(null, propertyPredicate.CastAs));
                                     fkAttribute = linkColumn.GetWeakReference(mappedCast);
                                 }
 
@@ -744,7 +744,7 @@ namespace SanteDB.OrmLite
                                 }
                                 else // we need to cast!
                                 {
-                                    var castAsType = this.m_modelSerializationBinder.BindToType("SanteDB.Core.Model", propertyPredicate.CastAs);
+                                    var castAsType = this.m_modelSerializationBinder.BindToType(null, propertyPredicate.CastAs);
                                     subQueryStatement = this.CreateQuery(castAsType, subQuery.ToParameterDictionary(), prefix, false, scopedTables, new ColumnMapping[] { fkColumnDef });
                                 }
 
